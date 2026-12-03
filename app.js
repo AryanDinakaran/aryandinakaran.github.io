@@ -1,10 +1,9 @@
 /**
  * EPOCHLYPSE RESEARCH // APP SCRIPT (LIGHT MODE)
- * - 3D Binary Earth Globe with Google Maps-style navigation (Direct grab, drag, zoom, touch pinch)
+ * - 3D Binary Matrix Globe with direct drag & touch navigation
  * - Single-Page Tab Switching (Home, Projects, Contact)
- * - Mumbai, India (19.050862, 72.835904) Coordinate Tracking & Radar Pulse
  * - Monospace Terminal Interactions & 1-Click Clipboard
- * - Real-time Mumbai (IST) & UTC System Clocks
+ * - Real-time UTC System Clock
  */
 
 // Embedded 2.7KB Base64 Equirectangular Landmask (360x180 resolution)
@@ -55,7 +54,7 @@ class BinaryGlobe {
     this.axialTilt = -0.41; // approx 23.5 degrees in radians
     
     // Rotation state
-    this.rotationY = 0.85; // Initial view centered on India/Asia
+    this.rotationY = 0.65;
     this.rotationX = 0.15;
     this.autoRotateSpeed = 0.003;
     this.isAutoSpinning = true;
@@ -67,11 +66,6 @@ class BinaryGlobe {
     this.lastPointerY = 0;
     this.dragVelocityX = 0;
     this.dragVelocityY = 0;
-    
-    // Exact Mumbai Coordinates from User: 19.050862, 72.835904
-    this.mumbaiLat = 19.050862;
-    this.mumbaiLon = 72.835904;
-    this.pulsePhase = 0;
     
     // Initialization
     this.initCanvasSize();
@@ -190,9 +184,9 @@ class BinaryGlobe {
       this.isDragging = false;
     });
 
-    // Double-click to focus / recenter on Mumbai
+    // Double-click to reset view
     container.addEventListener("dblclick", () => {
-      this.recenterOnMumbai();
+      this.resetView();
     });
 
     // Touch drag for mobile phones
@@ -239,13 +233,13 @@ class BinaryGlobe {
     const resetGlobeBtn = document.getElementById("resetGlobeBtn");
     if (resetGlobeBtn) {
       resetGlobeBtn.addEventListener("click", () => {
-        this.recenterOnMumbai();
+        this.resetView();
       });
     }
   }
 
-  recenterOnMumbai() {
-    this.rotationY = 0.85;
+  resetView() {
+    this.rotationY = 0.65;
     this.rotationX = 0.15;
     this.dragVelocityX = 0;
     this.dragVelocityY = 0;
@@ -282,7 +276,6 @@ class BinaryGlobe {
 
   animate() {
     this.ctx.clearRect(0, 0, this.width, this.height);
-    this.pulsePhase += 0.05;
 
     // Physics / Auto-spin damping
     if (this.isDragging) {
@@ -380,84 +373,7 @@ class BinaryGlobe {
       }
     }
 
-    // 3. Mumbai (19.050862, 72.835904) Location Tracker & Callout
-    this.renderMumbaiMarker();
-
     requestAnimationFrame(this.animate);
-  }
-
-  renderMumbaiMarker() {
-    // Convert Mumbai Lat/Lon to Unit Sphere
-    const latRad = this.mumbaiLat * (Math.PI / 180);
-    const lonRad = this.mumbaiLon * (Math.PI / 180);
-    
-    const mx = Math.cos(latRad) * Math.sin(lonRad);
-    const my = Math.sin(latRad);
-    const mz = Math.cos(latRad) * Math.cos(lonRad);
-
-    const proj = this.projectPoint(mx, my, mz);
-
-    // Only display marker if Mumbai is facing the viewer
-    if (proj.depth > 0.05) {
-      const alpha = Math.min(1, (proj.depth - 0.05) * 3);
-      const pulseSize = 6 + Math.sin(this.pulsePhase) * 4;
-
-      this.ctx.save();
-
-      // Pulsing radar target rings (Black in Light Mode)
-      this.ctx.beginPath();
-      this.ctx.arc(proj.screenX, proj.screenY, pulseSize + 4, 0, Math.PI * 2);
-      this.ctx.strokeStyle = `rgba(0, 0, 0, ${0.35 * alpha})`;
-      this.ctx.lineWidth = 1;
-      this.ctx.stroke();
-
-      this.ctx.beginPath();
-      this.ctx.arc(proj.screenX, proj.screenY, 3, 0, Math.PI * 2);
-      this.ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
-      this.ctx.fill();
-
-      // Label text & measure
-      const labelText = "MUMBAI [19.0509° N, 72.8359° E]";
-      this.ctx.font = "700 9px " + getComputedStyle(document.body).fontFamily;
-      const textWidth = this.ctx.measureText(labelText).width;
-
-      // Smart positioning: flip left if near right edge of canvas
-      let calloutX = proj.screenX + 34;
-      let calloutY = proj.screenY - 22;
-      let lineMidX = proj.screenX + 16;
-      let lineMidY = proj.screenY - 14;
-      let lineEndX = calloutX - 4;
-
-      if (calloutX + textWidth + 10 > this.width) {
-        calloutX = proj.screenX - textWidth - 34;
-        lineMidX = proj.screenX - 16;
-        lineEndX = calloutX + textWidth + 4;
-      }
-
-      // Hairline connector line to HUD callout box
-      this.ctx.beginPath();
-      this.ctx.moveTo(proj.screenX, proj.screenY);
-      this.ctx.lineTo(lineMidX, lineMidY);
-      this.ctx.lineTo(lineEndX, calloutY);
-      this.ctx.strokeStyle = `rgba(0, 0, 0, ${0.75 * alpha})`;
-      this.ctx.lineWidth = 1;
-      this.ctx.stroke();
-
-      // HUD Label Background Pill (White with Crisp Black Border)
-      this.ctx.fillStyle = `rgba(255, 255, 255, ${0.95 * alpha})`;
-      this.ctx.fillRect(calloutX - 4, calloutY - 9, textWidth + 8, 16);
-      this.ctx.strokeStyle = `rgba(0, 0, 0, ${0.85 * alpha})`;
-      this.ctx.lineWidth = 1;
-      this.ctx.strokeRect(calloutX - 4, calloutY - 9, textWidth + 8, 16);
-
-      // HUD Text
-      this.ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
-      this.ctx.textAlign = "left";
-      this.ctx.textBaseline = "middle";
-      this.ctx.fillText(labelText, calloutX, calloutY);
-
-      this.ctx.restore();
-    }
   }
 }
 
@@ -579,7 +495,7 @@ function fallbackCopy(text, successMsg) {
 }
 
 // ==========================================================================
-// 4. LIVE MUMBAI (IST) & UTC CLOCK
+// 4. LIVE UTC SYSTEM CLOCK
 // ==========================================================================
 
 function initLiveClocks() {
@@ -588,24 +504,12 @@ function initLiveClocks() {
 
   function update() {
     const now = new Date();
-    
-    // Mumbai (IST = UTC+5:30)
-    const istOptions = {
-      timeZone: "Asia/Kolkata",
-      hour12: false,
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit"
-    };
-    const istTime = new Intl.DateTimeFormat("en-GB", istOptions).format(now);
-    
-    // UTC
     const utcHours = String(now.getUTCHours()).padStart(2, "0");
     const utcMinutes = String(now.getUTCMinutes()).padStart(2, "0");
     const utcSeconds = String(now.getUTCSeconds()).padStart(2, "0");
     const utcTime = `${utcHours}:${utcMinutes}:${utcSeconds}`;
 
-    clockEl.textContent = `MUMBAI [IST] ${istTime} // UTC ${utcTime}`;
+    clockEl.textContent = `UTC ${utcTime} // OFFLINE MODE`;
   }
 
   update();
