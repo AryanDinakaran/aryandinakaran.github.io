@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#f6f6f3" />
   <meta name="description" content="Epochlypse Research is an AI research startup focused on building systems that run offline — creators of Sanctuary for Apple Silicon and EpochGo local AutoML." />
   <meta name="author" content="Aryan Dinakaran" />
   
@@ -82,7 +82,7 @@
         "@type": "Person",
         "@id": "https://epochlypse.com/#founder",
         "name": "Aryan Dinakaran",
-        "jobTitle": "Founder & AI Systems Engineer",
+        "jobTitle": "Founder & AI Innovator",
         "worksFor": {
           "@id": "https://epochlypse.com/#organization"
         },
@@ -148,14 +148,14 @@
   }
   </script>
   
-  <!-- Monospace Typography -->
+  <!-- Typography: Epilogue Display/Body + JetBrains Mono Technical -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="./style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23000000%22 font-family=%22monospace%22 font-weight=%22bold%22>E</text></svg>" />
+  <link rel="icon" href="./assets/sanctuary-icon.svg" type="image/svg+xml" />
 </head>
 <body>
 
@@ -331,7 +331,7 @@
           <!-- Founder Card -->
           <div class="card-box">
             <div class="card-header-bar">
-              <span>FOUNDER &amp; AI SYSTEMS ENGINEER</span>
+              <span>FOUNDER &amp; AI INNOVATOR</span>
               <span>// DOSSIER</span>
             </div>
 
@@ -432,14 +432,14 @@
         </div>
 
         <!-- ==================================================================
-             FLAGSHIP PROJECT: SANCTUARY
+             FLAGSHIP PROJECT: SANCTUARY (OBSIDIAN + EMERALD ENCLAVE)
              ================================================================== -->
-        <div class="flagship-card">
+        <div class="flagship-card sanctuary-flagship">
           
           <div class="flagship-top">
             <div class="project-badges">
               <span class="project-badge flagship">FLAGSHIP PROJECT</span>
-              <span class="project-badge">iOS 17.0+</span>
+              <span class="project-badge tool-pill"><img src="./assets/icons/apple.svg" alt="" style="filter:invert(1);" /> iOS 17.0+</span>
               <span class="project-badge">APPLE SILICON</span>
               <span class="project-badge">100% OFFLINE</span>
               <span class="project-badge">AIRPLANE MODE</span>
@@ -447,7 +447,14 @@
             </div>
 
             <div class="flagship-title-row">
-              <h2 class="flagship-name">Sanctuary</h2>
+              <div class="sanctuary-brand-lockup">
+                <img src="./assets/sanctuary-icon.svg" alt="Sanctuary App Icon" class="sanctuary-app-icon" />
+                <div>
+                  <h2 class="flagship-name" style="margin:0;">
+                    <img src="./assets/sanctuary-wordmark-white.svg" alt="Sanctuary" class="sanctuary-wordmark" />
+                  </h2>
+                </div>
+              </div>
               <a href="https://apps.apple.com/in/app/sanctuary-offline-ai/id6830720963" target="_blank" rel="noopener noreferrer" class="btn-primary">
                 Download on App Store ↗
               </a>
@@ -488,7 +495,7 @@
                 <span class="agent-num">LAYER 01</span>
                 <h4 class="agent-name">Apple Metal Unified Memory</h4>
                 <p class="agent-desc">
-                  Compiled against <span style="color:#000; font-weight:600;">llama.xcframework</span> with custom Metal Performance Shaders. Delivers sustained inference in unified memory with dynamic thermal governors.
+                  Compiled against <span style="color:#ffffff; font-weight:600;">llama.xcframework</span> with custom Metal Performance Shaders. Delivers sustained inference in unified memory with dynamic thermal governors.
                 </p>
               </div>
 
@@ -496,7 +503,7 @@
                 <span class="agent-num">LAYER 02</span>
                 <h4 class="agent-name">Living Memory &amp; Hardware Telepathy</h4>
                 <p class="agent-desc">
-                  Persists local episodic context across sessions while <span style="color:#000; font-weight:600;">SystemMonitor</span> ingests RTC time, battery, and thermal state strictly offline without external calls.
+                  Persists local episodic context across sessions while <span style="color:#ffffff; font-weight:600;">SystemMonitor</span> ingests RTC time, battery, and thermal state strictly offline without external calls.
                 </p>
               </div>
 
@@ -532,7 +539,7 @@
           </div>
 
           <!-- Sanctuary Offline Note -->
-          <div style="background: var(--bg-secondary); border: 1px solid var(--border-subtle); padding: 1.25rem; border-radius: var(--radius-sm); font-size: 0.88rem; line-height: 1.6; color: var(--text-secondary);">
+          <div class="sanctuary-note" style="background: var(--bg-secondary); border: 1px solid var(--border-subtle); padding: 1.25rem; border-radius: var(--radius-sm); font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
             <strong style="color: var(--text-primary);">Flagship Offline Standard:</strong> Sanctuary executes 100% locally in Airplane Mode with zero server farms, zero analytics SDKs, and Apple App Store "Data Not Collected" privacy—featuring sandboxed local storage and one-tap conversation history wiping.
           </div>
 
@@ -546,10 +553,10 @@
           <div class="flagship-top">
             <div class="project-badges">
               <span class="project-badge">OPEN SOURCE</span>
-              <span class="project-badge">AWESOME-OLLAMA LISTED</span>
+              <span class="project-badge tool-pill"><img src="./assets/icons/ollama.svg" alt="" /> AWESOME-OLLAMA LISTED</span>
               <span class="project-badge">v1.1.0</span>
               <span class="project-badge">100% LOCAL-FIRST</span>
-              <span class="project-badge">DOCKER READY</span>
+              <span class="project-badge tool-pill"><img src="./assets/icons/docker.svg" alt="" /> DOCKER READY</span>
             </div>
 
             <div class="flagship-title-row">

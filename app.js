@@ -54,8 +54,8 @@ class BinaryGlobe {
     this.axialTilt = -0.41; // approx 23.5 degrees in radians
     
     // Rotation state
-    this.rotationY = 0.65;
-    this.rotationX = 0.15;
+    this.rotationY = 0.25;
+    this.rotationX = 0.18;
     this.autoRotateSpeed = 0.003;
     this.isAutoSpinning = true;
     this.userInteracted = false;
@@ -239,8 +239,8 @@ class BinaryGlobe {
   }
 
   resetView() {
-    this.rotationY = 0.65;
-    this.rotationX = 0.15;
+    this.rotationY = 0.25;
+    this.rotationX = 0.18;
     this.dragVelocityX = 0;
     this.dragVelocityY = 0;
   }
@@ -313,54 +313,15 @@ class BinaryGlobe {
           // Front hemisphere: High contrast, prominent
           const alpha = 0.45 + depth * 0.55;
           const fontSize = Math.max(7, Math.round(11 * proj.depthScale));
-          this.ctx.font = `600 ${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
-          this.ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
+          this.ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
+          this.ctx.fillStyle = pt.char === "1" ? `rgba(14, 107, 61, ${alpha})` : `rgba(20, 21, 20, ${alpha})`;
           this.ctx.fillText(pt.char, proj.screenX, proj.screenY);
         } else {
           // Back hemisphere: Faint depth silhouette
           const alpha = 0.08 + (depth + 1) * 0.08;
           const fontSize = Math.max(6, Math.round(8.5 * proj.depthScale));
-          this.ctx.font = `400 ${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
+          this.ctx.font = `400 ${fontSize}px "JetBrains Mono", monospace`;
           this.ctx.fillStyle = `rgba(110, 110, 110, ${alpha})`;
-          this.ctx.fillText(pt.char, proj.screenX, proj.screenY);
-        }
-      } else {
-        // Ocean point: Faint subtle background matrix dot
-        if (depth > 0.15) {
-          const alpha = 0.05 * depth;
-          this.ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
-          this.ctx.fillRect(proj.screenX - 0.75, proj.screenY - 0.75, 1.5, 1.5);
-        }
-      }
-    }
-    this.ctx.textBaseline = "middle";
-
-    for (let i = 0; i < this.points.length; i++) {
-      const pt = this.points[i];
-      
-      // Shimmer binary character toggling
-      if (Math.random() < pt.shimmerRate) {
-        pt.char = pt.char === "1" ? "0" : "1";
-      }
-
-      const proj = this.projectPoint(pt.baseX, pt.baseY, pt.baseZ);
-      const depth = proj.depth;
-
-      if (pt.isLand) {
-        // Land point: Vivid black binary characters '0' and '1'
-        if (depth > 0) {
-          // Front hemisphere: Crisp black, high contrast
-          const alpha = 0.45 + depth * 0.55;
-          const fontSize = Math.max(7, Math.round(10.5 * proj.depthScale * Math.min(1.3, this.zoom)));
-          this.ctx.font = `600 ${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
-          this.ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
-          this.ctx.fillText(pt.char, proj.screenX, proj.screenY);
-        } else {
-          // Back hemisphere: Faint depth silhouette
-          const alpha = 0.08 + (depth + 1) * 0.08;
-          const fontSize = Math.max(6, Math.round(8.5 * proj.depthScale * Math.min(1.2, this.zoom)));
-          this.ctx.font = `400 ${fontSize}px ${getComputedStyle(document.body).fontFamily}`;
-          this.ctx.fillStyle = `rgba(100, 100, 100, ${alpha})`;
           this.ctx.fillText(pt.char, proj.screenX, proj.screenY);
         }
       } else {
